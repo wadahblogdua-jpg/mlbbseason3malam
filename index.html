@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLBB Winter Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a211a;--card:#10352a;--line:#1d4e3f;--tx:#eef4f0;--mut:#9ab8aa;--gold:#e6b95a;--red:#c8283b;--g:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 'DM Sans',system-ui,sans-serif}
+.lights{height:14px;background:
+ radial-gradient(circle 4px at 10px 7px,var(--red) 95%,transparent) 0 0/72px 14px,
+ radial-gradient(circle 4px at 34px 7px,var(--gold) 95%,transparent) 0 0/72px 14px,
+ radial-gradient(circle 4px at 58px 7px,#3fb27f 95%,transparent) 0 0/72px 14px}
+.hero{position:relative;padding:72px 24px 56px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#15493a,transparent 70%)}
+.hero:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff9,transparent),radial-gradient(3px 3px at 150px 20px,#fff,transparent),radial-gradient(2px 2px at 60px 130px,#fffc,transparent);
+ background-size:180px 160px;animation:snow 14s linear infinite;opacity:.55}
+@keyframes snow{to{background-position:-40px 160px}}
+@media (prefers-reduced-motion:reduce){.hero:before{animation:none}}
+.hero>*{position:relative}
+.hero h1{font:800 clamp(2.6rem,9vw,5.5rem)/.95 var(--g);letter-spacing:-.03em}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:18px auto 0;max-width:34em;color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px;background:#0a211ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav a{color:var(--tx);text-decoration:none;padding:8px 18px;border-radius:99px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--gold);outline-offset:-2px}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:56px}
+h2{font:800 2rem var(--g);letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:22px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto}
+.box h3{font:800 1.2rem var(--g);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-weight:500;font-size:.8rem;text-align:center;padding:6px 4px}
+td{padding:10px 4px;text-align:center;border-top:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr.q td:first-child{box-shadow:inset 3px 0 var(--gold)}
+td.pts{font-weight:700;color:var(--gold)}
+.tag{display:inline-block;min-width:2.6em;margin-right:8px;padding:1px 6px;border-radius:6px;background:var(--bg);color:var(--gold);font-size:.75rem;font-weight:700;text-align:center}
+.note{margin-top:10px;color:var(--mut);font-size:.85rem}
+.note:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--gold);border-radius:2px}
+select{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+.rd{margin-top:14px}.rd h4{font:700 .95rem var(--g);color:var(--gold);margin-bottom:6px}
+.m{display:grid;grid-template-columns:118px 1fr 64px 1fr;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.93rem}
+.m time{color:var(--mut);font-size:.8rem}.m .a{text-align:right}
+.sc{text-align:center;font-weight:700;background:var(--bg);border-radius:8px;padding:3px 0}
+.live{color:#fff;background:var(--red);border-radius:6px;padding:0 6px;font-size:.7rem;margin-left:4px}
+.rest{color:var(--mut);font-size:.82rem;padding:6px 0}
+.dim{opacity:.35}
+.br{display:flex;flex-direction:column;gap:22px;overflow-x:auto;padding-bottom:8px}
+.row{display:flex;gap:22px;align-items:stretch;min-width:max-content}
+.row>.lab{writing-mode:vertical-rl;transform:rotate(180deg);font:800 1rem var(--g);color:var(--mut);text-align:center;letter-spacing:.04em}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:14px;width:236px}
+.col>h4{font:700 .85rem var(--g);color:var(--gold)}
+.bm{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bm h5{display:flex;justify-content:space-between;padding:6px 12px;background:#0d2c23;font:500 .75rem 'DM Sans';color:var(--mut)}
+.bm .r{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;font-size:.9rem}
+.bm .r+.r{border-top:1px solid var(--line)}
+.bm .r i{color:var(--mut);font-size:.82rem}.bm .r em{font-style:normal;font-weight:700;min-width:1.2em;text-align:right}
+.bm .w{background:#1a4a38}.bm .w em{color:var(--gold)}
+.bm.live{border-color:var(--red)}
+.gf{min-width:260px;align-self:center}
+.gf .bm{border:2px solid var(--gold);box-shadow:0 0 36px #e6b95a33}
+.champ{margin:0 auto 22px;max-width:420px;text-align:center;padding:18px;border-radius:16px;background:linear-gradient(135deg,var(--red),#7d1423);font:800 1.5rem var(--g)}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
+.demo{background:var(--gold);color:#2a1c00;text-align:center;padding:8px;font-size:.85rem;font-weight:500}
+footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:640px){.m{grid-template-columns:1fr 54px 1fr}.m time{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="lights"></div>
+<div id="demo" class="demo" hidden>Mode demo: isi SUPABASE_URL dan SUPABASE_ANON_KEY di config.js untuk memakai data asli.</div>
+<header class="hero">
+  <h1 id="ttl">MLBB <span>Winter Cup</span></h1>
+  <p>10 tim, 2 grup, playoff double elimination. Semua jadwal, klasemen, dan bagan di satu tempat.</p>
+</header>
+<nav><a href="#klasemen">Klasemen</a><a href="#jadwal">Jadwal</a><a href="#playoff">Playoff</a></nav>
+<main>
+<section id="klasemen"><h2>Klasemen grup</h2><p class="sub">Menang 3 poin, seri 1 poin. Selisih game jadi penentu bila poin sama.</p><div class="two" id="st"></div></section>
+<section id="jadwal"><h2>Jadwal grup</h2><p class="sub">Setiap tim bertemu semua lawan satu kali di grupnya.</p>
+ <label>Lihat jadwal <select id="flt"></select></label><div class="two" id="sch" style="margin-top:18px"></div></section>
+<section id="playoff"><h2>Bagan playoff</h2><p class="sub">Tiga besar tiap grup lolos. Juara grup langsung ke Upper Semifinal.</p><div id="po"></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script>
+const {C, live, PLAYOFF, standings, load, fmt, esc} = MLBB;
+let D;
+const tm = id => D.teams.find(t => t.id === id);
+const src = s => !s ? 'TBD' : /^[AB]\d$/.test(s) ? `Peringkat ${s[1]} Grup ${s[0]}` : `${s[0]==='W'?'Pemenang':'Kalah'} ${s.split(':')[1]}`;
+const nm = (id, s) => { const t = tm(id); return t ? `<b>${esc(t.name)}</b>` : `<i>${src(s)}</i>`; };
+const nmg = id => { const t = tm(id); return t ? `<span class="tag">${esc(t.tag||'')}</span>${esc(t.name)}` : '-'; };
+
+function renderStandings() {
+  $st.innerHTML = ['A','B'].map(g => `<div class="box"><h3>Grup ${g}</h3><table><tr><th>#<th>Tim<th>M<th>W<th>D<th>L<th>+/-<th>Poin</tr>` +
+    standings(D.teams, D.matches, g).map((r,i) => `<tr class="${i<3?'q':''}"><td>${i+1}<td>${nmg(r.team.id)}<td>${r.p}<td>${r.w}<td>${r.d}<td>${r.l}<td>${r.gw-r.gl}<td class="pts">${r.pts}</tr>`).join('') +
+    `</table><p class="note">Tiga teratas lolos playoff</p></div>`).join('');
+}
+function renderSchedule() {
+  const f = $flt.value;
+  const all = D.matches.filter(m => m.stage === 'group');
+  if (!all.length) { $sch.innerHTML = '<div class="empty">Jadwal belum dibuat. Admin bisa membuatnya dari panel admin.</div>'; return; }
+  $sch.innerHTML = ['A','B'].map(g => {
+    const ids = D.teams.filter(t => t.grp === g).map(t => t.id);
+    let h = `<div class="box"><h3>Grup ${g}</h3>`;
+    for (let r = 1; r <= 5; r++) {
+      const ms = all.filter(m => m.grp === g && m.round === r);
+      const rest = ids.filter(id => !ms.some(m => m.team_a === id || m.team_b === id)).map(id => tm(id)?.name).join(', ');
+      const mine = f && !(ids.includes(f)) ? [] : ms.filter(m => !f || m.team_a === f || m.team_b === f);
+      if (f && ids.includes(f) && !mine.length) { h += `<div class="rd"><h4>Ronde ${r}</h4><p class="rest">Istirahat</p></div>`; continue; }
+      if (f && !ids.includes(f)) continue;
+      h += `<div class="rd"><h4>Ronde ${r}</h4>` + mine.map(m => {
+        const shown = m.status !== 'upcoming';
+        return `<div class="m"><time>${fmt(m.starts_at)}</time><span class="a">${nmg(m.team_a)}</span><span class="sc">${shown ? m.score_a+' - '+m.score_b : 'vs'}</span><span>${nmg(m.team_b)}${m.status==='live'?'<span class="live">LIVE</span>':''}</span></div>`;
+      }).join('') + (!f && rest ? `<p class="rest">Istirahat: ${esc(rest)}</p>` : '') + '</div>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+function card(m) {
+  if (!m) return '';
+  const shown = m.status !== 'upcoming', a = shown && m.score_a > m.score_b, b = shown && m.score_b > m.score_a;
+  return `<div class="bm ${m.status}"><h5><span>${m.code} · ${esc(m.label||'')}</span><span>BO${m.best_of} · ${m.starts_at ? fmt(m.starts_at) : 'TBD'}</span></h5>
+   <div class="r ${a?'w':''}"><span>${nm(m.team_a, m.src_a)}</span><em>${shown?m.score_a:''}</em></div>
+   <div class="r ${b?'w':''}"><span>${nm(m.team_b, m.src_b)}</span><em>${shown?m.score_b:''}</em></div></div>`;
+}
+function renderPlayoff() {
+  const by = {}; D.matches.filter(m => m.stage === 'playoff').forEach(m => by[m.code] = m);
+  if (!Object.keys(by).length) { $po.innerHTML = '<div class="empty">Bagan playoff belum dibuat.</div>'; return; }
+  const col = (t, cs) => `<div class="col"><h4>${t}</h4>${cs.map(c => card(by[c])).join('')}</div>`;
+  const gf = by.M10, champ = gf && gf.status === 'done' ? tm(gf.score_a > gf.score_b ? gf.team_a : gf.team_b) : null;
+  $po.innerHTML = (champ ? `<div class="champ">🏆 Juara: ${esc(champ.name)}</div>` : '') + `<div class="br">
+   <div class="row"><div class="lab">Upper bracket</div>${col('Ronde 1',['M1','M2'])}${col('Semifinal',['M3','M4'])}${col('Upper final',['M8'])}<div class="col gf"><h4>Grand final</h4>${card(by.M10)}</div></div>
+   <div class="row"><div class="lab">Lower bracket</div>${col('Ronde 1',['M5'])}${col('Ronde 2',['M6'])}${col('Ronde 3',['M7'])}${col('Lower final',['M9'])}</div></div>`;
+}
+(async () => {
+  window.$st = document.getElementById('st'); window.$sch = document.getElementById('sch'); window.$po = document.getElementById('po'); window.$flt = document.getElementById('flt');
+  document.getElementById('demo').hidden = live;
+  try { D = await load(); } catch (e) { $st.innerHTML = '<div class="empty">Data gagal dimuat. Cek URL, key, dan RLS Supabase.</div>'; return; }
+  document.title = C.TITLE; document.getElementById('ttl').innerHTML = esc(C.TITLE).replace(/(\S+)$/, '<span>$1</span>');
+  $flt.innerHTML = '<option value="">Semua tim</option>' + D.teams.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  $flt.onchange = renderSchedule;
+  document.getElementById('foot').textContent = C.TITLE + ' · waktu mengikuti zona waktu perangkatmu';
+  renderStandings(); renderSchedule(); renderPlayoff();
+})();
+</script>
+</body>
+</html>
