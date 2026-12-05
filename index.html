@@ -306,6 +306,8 @@ html{scroll-behavior:auto}
 .sponsor-item img{height:40px;max-width:100px;object-fit:contain}
 @keyframes sponsorjalan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.sponsor-track{animation:none;transform:none}}
+/* TOMBOL MUSIK */
+.musik{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;padding:12px 18px;border:1px solid var(--gold);background:var(--primary);color:var(--primary-fg);font-family:var(--disp);font-weight:700;font-size:13px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0 / .5)}
 </style>
 </head>
 
@@ -760,6 +762,86 @@ x.fill();
 
 requestAnimationFrame(loop);
 })();
+})();
+</script>
+
+<button class="musik" id="musik" type="button" aria-pressed="false">🔇 Putar Lagu</button>
+
+<script>
+// ===== LAGU NATAL =====
+// Kosong ('') = memakai melodi Jingle Bells bawaan.
+// Mau pakai MP3 sendiri? Upload file MP3 satu folder dengan index.html, lalu tulis namanya, contoh: 'lagu.mp3'
+const LAGU_MP3='';
+const VOLUME=0.5; // 0 sampai 1
+
+(function(){
+const btn=document.getElementById('musik');
+// [nada (Hz), panjang (ketukan)]
+const C=261.63,D=293.66,E=329.63,F=349.23,G=392;
+const awal=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],
+[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5]];
+const lagu=[...awal,[E,1],[D,1],[D,1],[E,1],[D,2],[G,2],
+...awal,[G,1],[G,1],[F,1],[D,1],[C,4],[0,2]];
+const KETUK=.27;
+let aktif=false,ctx,master,timer,audio;
+
+function nada(f,t,d,vol){
+const o=ctx.createOscillator(),g=ctx.createGain();
+o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(0,t);
+g.gain.linearRampToValueAtTime(vol,t+.01);
+g.gain.exponentialRampToValueAtTime(.001,t+d);
+o.connect(g).connect(master);
+o.start(t);o.stop(t+d);
+}
+
+function mainkan(){
+let t=ctx.currentTime+.1;
+for(const [f,n] of lagu){
+const d=n*KETUK;
+if(f){
+nada(f*2,t,Math.max(d,.35),.35);   // suara lonceng
+nada(f*4,t,.25,.08);
+nada(f/2,t,d,.12);                 // bass
+}
+t+=d;
+}
+timer=setTimeout(mainkan,(t-ctx.currentTime-.1)*1000);
+}
+
+function tampil(){
+btn.textContent=aktif?'🔊 Matikan Lagu':'🔇 Putar Lagu';
+btn.setAttribute('aria-pressed',aktif);
+}
+
+function putar(){
+aktif=true;tampil();
+if(LAGU_MP3){
+if(!audio){audio=new Audio(LAGU_MP3);audio.loop=true;audio.volume=VOLUME;}
+audio.play().catch(()=>{aktif=false;tampil();});
+}else{
+ctx=new (window.AudioContext||window.webkitAudioContext)();
+master=ctx.createGain();master.gain.value=VOLUME;
+master.connect(ctx.destination);
+ctx.resume();
+mainkan();
+}
+}
+
+function henti(){
+aktif=false;tampil();
+if(audio)audio.pause();
+if(ctx){clearTimeout(timer);ctx.close();ctx=null;}
+}
+
+// Browser melarang suara otomatis, jadi lagu mulai pada klik/ketukan pertama pengunjung
+const acara=['click','keydown'];
+function pertama(e){
+acara.forEach(a=>removeEventListener(a,pertama,true));
+if(!btn.contains(e.target))putar();
+}
+acara.forEach(a=>addEventListener(a,pertama,true));
+btn.addEventListener('click',()=>aktif?henti():putar());
 })();
 </script>
 
