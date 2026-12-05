@@ -351,6 +351,74 @@ TURNAMEN MOBILE LEGEND SL S3
 </div>
 </div>
 </section>
+<!-- ===== SPONSOR (MULAI) ===== -->
+<style>
+.spn{
+height:56px;margin:4px 0 -60px;
+display:flex;overflow:hidden;
+border:1px solid var(--border);
+background:oklch(.19 .05 160 / .85);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.spn-track{display:flex;width:max-content;flex:none;animation:spnJalan 24s linear infinite}
+.spn:hover .spn-track{animation-play-state:paused}
+.spn-group{display:flex;align-items:center;gap:12px;padding-right:12px}
+.spn-item{
+width:220px;height:42px;flex:none;
+display:flex;align-items:center;justify-content:center;gap:10px;
+border:1px solid var(--border);background:var(--secondary);
+font-family:var(--disp);font-size:13px;font-weight:700;
+letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+}
+.spn-item img{height:30px;max-width:90px;object-fit:contain}
+/* bergerak dari KIRI ke KANAN */
+@keyframes spnJalan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.spn-track{animation:none;transform:none}}
+</style>
+
+<div class="spn" aria-label="Sponsor turnamen">
+<div class="spn-track" id="spn-track"></div>
+</div>
+
+<script>
+(function(){
+/* ===== EDIT SPONSOR DI SINI =====
+   nama : nama sponsor
+   logo : link gambar logo, contoh "https://i.ibb.co/xxxx/logo.png"
+          (kosongkan "" untuk memakai logo sementara)
+   link : website / Instagram sponsor (boleh kosong "")            */
+const sponsor=[
+{nama:"Sponsor 1",logo:"",link:""},
+{nama:"Sponsor 2",logo:"",link:""},
+{nama:"Sponsor 3",logo:"",link:""}
+];
+
+const warna=["#d5202c","#e0a92e","#1f9d55"];
+
+function logoSementara(i){
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40">'+
+'<circle cx="20" cy="20" r="19" fill="'+warna[i%warna.length]+'"/>'+
+'<text x="20" y="26" font-family="Arial" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">S'+(i+1)+'</text></svg>';
+return "data:image/svg+xml,"+encodeURIComponent(svg);
+}
+
+const kartu=sponsor.map((s,i)=>{
+const isi='<img src="'+(s.logo||logoSementara(i))+'" alt="Logo '+s.nama+'"><span>'+s.nama+'</span>';
+return s.link
+?'<a class="spn-item" href="'+s.link+'" target="_blank" rel="noopener">'+isi+'</a>'
+:'<div class="spn-item">'+isi+'</div>';
+}).join("");
+
+/* diulang agar jalannya penuh dan tidak terputus */
+const ulang=Math.max(1,Math.ceil(6/sponsor.length));
+const grup=kartu.repeat(ulang);
+const track=document.getElementById("spn-track");
+track.innerHTML='<div class="spn-group">'+grup+'</div><div class="spn-group" aria-hidden="true">'+grup+'</div>';
+track.style.animationDuration=(sponsor.length*ulang*4)+"s";
+})();
+</script>
+<!-- ===== SPONSOR (SELESAI) ===== -->
 
 <section class="stats">
 <div class="stat"><div class="statnum">8</div><div class="lbl">Tim</div></div>
