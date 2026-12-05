@@ -297,6 +297,15 @@ main{padding:32px 20px}
 .lights{animation:none}
 html{scroll-behavior:auto}
 }
+/* SPONSOR */
+.sponsor{margin:16px 0;overflow:hidden;border:1px solid var(--border);padding:12px 0;position:relative}
+.sponsor-track{display:flex;width:max-content;animation:sponsorjalan 25s linear infinite}
+.sponsor:hover .sponsor-track{animation-play-state:paused}
+.sponsor-set{display:flex}
+.sponsor-item{display:flex;align-items:center;justify-content:center;gap:12px;width:260px;height:56px;margin-right:16px;flex:none;border:1px solid var(--border);background:rgb(255 255 255 / .04);font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:14px}
+.sponsor-item img{height:40px;max-width:100px;object-fit:contain}
+@keyframes sponsorjalan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.sponsor-track{animation:none;transform:none}}
 </style>
 </head>
 
@@ -350,6 +359,11 @@ TURNAMEN MOBILE LEGEND SL S3
 <a class="btn ghost" href="#peraturan">Peraturan</a>
 </div>
 </div>
+</section>
+
+<!-- SPONSOR (edit datanya di bagian DATA SPONSOR pada <script>) -->
+<section class="sponsor" aria-label="Sponsor">
+<div class="sponsor-track" id="sponsor-track"></div>
 </section>
 
 <section class="stats">
@@ -569,6 +583,31 @@ Seluruh tim dan pemain wajib memahami serta mematuhi peraturan TURNAMEN MOBILE L
 </footer>
 
 <script>
+// ===== DATA SPONSOR (EDIT DI SINI) =====
+// nama = nama sponsor
+// logo = link gambar logo (contoh: https://i.ibb.co/xxxx/logo.png). Kosongkan '' jika belum ada.
+// link = website / Instagram sponsor. Kosongkan '' jika tidak ada.
+// Tambah sponsor: salin satu baris { ... }, lalu tempel di bawahnya.
+const sponsors=[
+{nama:'Sponsor 1',logo:'',link:''},
+{nama:'Sponsor 2',logo:'',link:''},
+{nama:'Sponsor 3',logo:'',link:''}
+];
+
+(function(){
+const item=s=>{
+const tag=s.link?'a':'div';
+const attr=s.link?` href="${s.link}" target="_blank" rel="noopener"`:'';
+const logo=s.logo?`<img src="${s.logo}" alt="">`:'<span class="hex">★</span>';
+return `<${tag} class="sponsor-item"${attr}>${logo}<span>${s.nama}</span></${tag}>`;
+};
+// diulang agar barisan selalu penuh dan berputar tanpa putus
+const set=Array(Math.ceil(8/sponsors.length)).fill(sponsors.map(item).join('')).join('');
+document.getElementById('sponsor-track').innerHTML=
+`<div class="sponsor-set">${set}</div><div class="sponsor-set" aria-hidden="true">${set}</div>`;
+})();
+
+
 // NAVIGASI HALAMAN
 const pages=[...document.querySelectorAll('.page')];
 const links=[...document.querySelectorAll('nav a')];
